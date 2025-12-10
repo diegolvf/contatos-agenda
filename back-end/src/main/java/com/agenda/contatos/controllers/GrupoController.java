@@ -29,7 +29,7 @@ public class GrupoController {
 
     @Autowired
     private GrupoService service;
-    
+
     @GetMapping
     public ResponseEntity<List<GrupoResponse>> getAll() {
         List<GrupoResponse> grupos = service.findAll();
@@ -70,8 +70,8 @@ public class GrupoController {
     // DELETAR
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
-        service.delete(id);
+        service.deletarGrupo(id); // <- aqui, use deletarGrupo, não delete
         return ResponseEntity.noContent().build();
     }
-    
+
 }

@@ -11,5 +11,6 @@ public record ContatoResponse(
     String address,
     String phonenumber,
     String occupation,
-    String grupoName
+    String grupoName,
+    Long grupoId
 ){}

@@ -38,7 +38,7 @@ public class Contato implements Serializable {
 
     // Relacionamento Many-to-One (com a entidade Grupo)
     @ManyToOne
-    @JoinColumn(name = "grupo_id", nullable = false)
+    @JoinColumn(name = "grupo_id", nullable = true)
     private Grupo grupo;
 
     public Contato() {

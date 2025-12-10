@@ -9,5 +9,4 @@ public class ContatosApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(ContatosApplication.class, args);
 	}
-
 }

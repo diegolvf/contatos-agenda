@@ -27,7 +27,7 @@ import jakarta.validation.Valid;
 @CrossOrigin
 public class ContatoController {
 
-  @Autowired
+    @Autowired
     private ContatoService service;
 
     @GetMapping
@@ -69,5 +69,11 @@ public class ContatoController {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
-    
+
+    @GetMapping("/search")
+    public ResponseEntity<List<ContatoResponse>> search(String termo) {
+        List<ContatoResponse> lista = service.search(termo);
+        return ResponseEntity.ok(lista);
+    }
+
 }

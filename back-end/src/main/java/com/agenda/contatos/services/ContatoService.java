@@ -46,7 +46,7 @@ public class ContatoService {
     public ContatoResponse create(ContatoRequest request) {
 
         Grupo grupo = grupoRepository.findById(request.grupoId())
-            .orElseThrow(() -> new ResourceNotFoundException("Grupo ID " + request.grupoId() + " não encontrado."));
+                .orElseThrow(() -> new ResourceNotFoundException("Grupo ID " + request.grupoId() + " não encontrado."));
 
         Contato contato = ContatoMapper.toEntity(request);
         contato.setGrupo(grupo);
@@ -60,10 +60,10 @@ public class ContatoService {
     public ContatoResponse update(Long id, ContatoRequest request) {
 
         Contato contato = contatoRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("Contato ID " + id + " não encontrado."));
+                .orElseThrow(() -> new ResourceNotFoundException("Contato ID " + id + " não encontrado."));
 
         Grupo grupo = grupoRepository.findById(request.grupoId())
-            .orElseThrow(() -> new ResourceNotFoundException("Grupo ID " + request.grupoId() + " não encontrado."));
+                .orElseThrow(() -> new ResourceNotFoundException("Grupo ID " + request.grupoId() + " não encontrado."));
 
         contato.setName(request.name());
         contato.setNickname(request.nickname());
@@ -71,7 +71,7 @@ public class ContatoService {
         contato.setAddress(request.address());
         contato.setPhonenumber(request.phonenumber());
         contato.setOccupation(request.occupation());
-        contato.setBirthday(request.birthday() == null ? null : java.time.LocalDate.parse(request.birthday()));
+        contato.setBirthday(request.birthday());
         contato.setGrupo(grupo);
 
         contatoRepository.save(contato);
@@ -83,11 +83,9 @@ public class ContatoService {
     public void delete(Long id) {
         try {
             contatoRepository.deleteById(id);
-        } 
-        catch (EmptyResultDataAccessException e) {
+        } catch (EmptyResultDataAccessException e) {
             throw new ResourceNotFoundException("Contato ID " + id + " não encontrado.");
-        } 
-        catch (DataIntegrityViolationException e) {
+        } catch (DataIntegrityViolationException e) {
             throw new DatabaseException("Violação de integridade ao excluir o contato.");
         }
     }
@@ -95,32 +93,40 @@ public class ContatoService {
     // BUSCAR POR NOME
     public List<ContatoResponse> searchByName(String name) {
         return contatoRepository.findByNameContainingIgnoreCase(name)
-            .stream()
-            .map(ContatoMapper::toResponse)
-            .collect(Collectors.toList());
+                .stream()
+                .map(ContatoMapper::toResponse)
+                .collect(Collectors.toList());
     }
 
     // BUSCAR POR APELIDO
     public List<ContatoResponse> searchByNickname(String nickname) {
         return contatoRepository.findByNicknameContainingIgnoreCase(nickname)
-            .stream()
-            .map(ContatoMapper::toResponse)
-            .collect(Collectors.toList());
+                .stream()
+                .map(ContatoMapper::toResponse)
+                .collect(Collectors.toList());
     }
 
     // BUSCAR POR EMAIL
     public List<ContatoResponse> searchByEmail(String email) {
         return contatoRepository.findByEmail(email)
-            .stream()
-            .map(ContatoMapper::toResponse)
-            .collect(Collectors.toList());
+                .stream()
+                .map(ContatoMapper::toResponse)
+                .collect(Collectors.toList());
     }
 
     // BUSCAR POR ENDEREÇO
     public List<ContatoResponse> searchByAddress(String address) {
         return contatoRepository.findByAddressContainingIgnoreCase(address)
-            .stream()
-            .map(ContatoMapper::toResponse)
-            .collect(Collectors.toList());
+                .stream()
+                .map(ContatoMapper::toResponse)
+                .collect(Collectors.toList());
     }
+
+    public List<ContatoResponse> search(String termo) {
+        List<Contato> contatos = contatoRepository.search(termo);
+        return contatos.stream()
+        .map(ContatoMapper::toResponse)
+        .collect(Collectors.toList());
+    }
+
 }
