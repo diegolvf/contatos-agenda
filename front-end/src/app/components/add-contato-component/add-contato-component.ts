@@ -12,19 +12,19 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 })
 export class AddContatoComponent implements OnInit {
 
-  formGroupContato:FormGroup;
+  formGroupContato: FormGroup;
   contato: any = {
     name: '',
     nickname: '',
     email: '',
     phonenumber: '',
-    address:'',
-    occupation: [''],
-    birthday: null,
+    address: '',
+    occupation: '',
+    birthday: [null],
     grupoName: '',
-    grupoId: 0
+    grupoId: [null]
   };
-  
+
   grupos: any[] = [];
 
   constructor(
@@ -32,18 +32,18 @@ export class AddContatoComponent implements OnInit {
     private formBuilder: FormBuilder,
     private grupoService: GrupoService,
     private router: Router
-  ) { 
+  ) {
     this.formGroupContato = formBuilder.group({
       name: [''],
       nickname: [''],
       email: [''],
-      phonenumber: [''], 
+      phonenumber: [''],
       address: [''],
       occupation: [''],
       birthday: [''],
-      grupoName:'',
+      grupoName: '',
       grupoId: ['']
-  
+
     })
   }
 
@@ -52,33 +52,49 @@ export class AddContatoComponent implements OnInit {
   }
 
   salvar() {
-    console.log(this.formGroupContato.value)
-    this.contatoService.create(this.formGroupContato.value).subscribe(() => {
+    const payload = {
+      ...this.formGroupContato.value,
+      phonenumber: this.formGroupContato.value.phonenumber
+        ?.replace(/\D/g, '')
+    };
+
+    delete payload.grupoName;
+
+    Object.keys(payload).forEach(key => {
+      if (typeof payload[key] === 'string') {
+        payload[key] = payload[key].trim();
+      }
+    });
+
+    console.log('Payload enviado:', payload);
+
+    this.contatoService.create(payload).subscribe(() => {
       this.router.navigate(['/contatos']);
     });
   }
 
-  getGrupo( name: string, id: any){
+
+  getGrupo(name: string, id: any) {
     this.formGroupContato.patchValue({
-        grupoName: name, 
-        grupoId: id 
+      grupoName: name,
+      grupoId: id
     });
   }
 
   onGrupoChange(selectedId: string): void {
-  // Converte o valor para number (o ID vem como string do HTML)
-  const id = +selectedId; 
-  
-  // Encontra o objeto completo do grupo na lista 'grupos'
-  const grupoSelecionado = this.grupos.find(g => g.id === id);
+    // Converte o valor para number (o ID vem como string do HTML)
+    const id = +selectedId;
 
-  if (grupoSelecionado) {
-    // Chama o seu método original para aplicar o nome e o id no formulário.
-    this.getGrupo(grupoSelecionado.name, grupoSelecionado.id);
-  } else {
-    // Caso o usuário selecione uma opção inválida ou placeholder
-    this.getGrupo('', null); 
+    // Encontra o objeto completo do grupo na lista 'grupos'
+    const grupoSelecionado = this.grupos.find(g => g.id === id);
+
+    if (grupoSelecionado) {
+      // Chama o seu método original para aplicar o nome e o id no formulário.
+      this.getGrupo(grupoSelecionado.name, grupoSelecionado.id);
+    } else {
+      // Caso o usuário selecione uma opção inválida ou placeholder
+      this.getGrupo('', null);
+    }
   }
-}
 
 }

@@ -20,7 +20,6 @@ public class ContatoMapper {
 
         return contato;
     }
-
     public static ContatoResponse toResponse(Contato contato) {
         String grupoName = (contato.getGrupo() != null) ? contato.getGrupo().getName() : null;
         Long grupoId = (contato.getGrupo() != null) ? contato.getGrupo().getId() : null;
@@ -33,6 +32,7 @@ public class ContatoMapper {
             contato.getAddress(),
             contato.getPhonenumber(),
             contato.getOccupation(),
-            grupoName, grupoId);
+            grupoName, grupoId
+        );
     }
 }

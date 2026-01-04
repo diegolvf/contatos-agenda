@@ -128,5 +128,4 @@ public class ContatoService {
         .map(ContatoMapper::toResponse)
         .collect(Collectors.toList());
     }
-
 }
