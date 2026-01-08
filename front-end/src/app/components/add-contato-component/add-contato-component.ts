@@ -2,7 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ContatoService } from '../../services/contato-service';
 import { GrupoService } from '../../services/grupo-service';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, ValidationErrors } from '@angular/forms';
+
+
 
 @Component({
   selector: 'app-add-contato-component',
@@ -13,6 +16,9 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 export class AddContatoComponent implements OnInit {
 
   formGroupContato: FormGroup;
+
+  maxDate!: string;
+
   contato: any = {
     name: '',
     nickname: '',
@@ -34,13 +40,13 @@ export class AddContatoComponent implements OnInit {
     private router: Router
   ) {
     this.formGroupContato = formBuilder.group({
-      name: [''],
+      name: ['', [Validators.required, Validators.minLength(3)]],
       nickname: [''],
-      email: [''],
-      phonenumber: [''],
-      address: [''],
-      occupation: [''],
-      birthday: [''],
+      email: ['', [Validators.required, Validators.email]],
+      phonenumber: ['', [Validators.required, phoneValidator]],
+      address: ['', Validators.required],
+      occupation: ['', Validators.required],
+      birthday: ['', [Validators.required, this.pastDateValidator.bind(this)]],
       grupoName: '',
       grupoId: ['']
 
@@ -49,9 +55,28 @@ export class AddContatoComponent implements OnInit {
 
   ngOnInit(): void {
     this.grupoService.findAll().subscribe(g => this.grupos = g);
+    const today = new Date();
+    this.maxDate = today.toISOString().split('T')[0];
+  }
+
+  pastDateValidator(control: AbstractControl): ValidationErrors | null {
+    if (!control.value) return null;
+
+    const selectedDate = new Date(control.value);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    return selectedDate > today ? { futureDate: true } : null;
   }
 
   salvar() {
+
+    if (this.formGroupContato.invalid) {
+      // força exibir erros no HTML
+      this.formGroupContato.markAllAsTouched();
+      return;
+    }
+
     const payload = {
       ...this.formGroupContato.value,
       phonenumber: this.formGroupContato.value.phonenumber
@@ -72,7 +97,6 @@ export class AddContatoComponent implements OnInit {
       this.router.navigate(['/contatos']);
     });
   }
-
 
   getGrupo(name: string, id: any) {
     this.formGroupContato.patchValue({
@@ -98,3 +122,20 @@ export class AddContatoComponent implements OnInit {
   }
 
 }
+
+function phoneValidator(control: AbstractControl): ValidationErrors | null {
+  if (!control.value) {
+    return null; // deixa o required cuidar
+  }
+
+  const digits = control.value.replace(/\D/g, '');
+
+  if (digits.length === 10 || digits.length === 11) {
+    return null;
+  }
+
+  return { phoneInvalid: true };
+}
+
+
+

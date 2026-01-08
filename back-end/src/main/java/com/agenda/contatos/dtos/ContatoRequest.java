@@ -15,7 +15,9 @@ import jakarta.validation.constraints.Size;
 public record ContatoRequest(
         @NotBlank(message = "Nome obrigatório") @Size(min = 3, max = 50) String name,
 
-        @NotNull(message = "A data de nascimento é obrigatória") @Past(message = "A data de nascimento deve ser uma data passada") @JsonFormat(pattern = "yyyy-MM-dd") LocalDate birthday,
+        @NotNull(message = "A data de nascimento é obrigatória") 
+        @Past(message = "A data de nascimento deve ser uma data passada") 
+        @JsonFormat(pattern = "yyyy-MM-dd") LocalDate birthday,
 
         String nickname,
 

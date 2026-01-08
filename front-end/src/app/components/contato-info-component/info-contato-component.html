@@ -17,11 +17,25 @@
         <div class="mb-3">
             <label>Email</label>
             <input class="form-control" formControlName="email" type="email">
+            <small class="text-danger"
+                *ngIf="form.get('email')?.invalid && (form.get('email')?.touched || form.get('email')?.dirty)">
+                <span *ngIf="form.get('email')?.errors?.['required']">
+                    Email é obrigatório
+                </span>
+
+                <span *ngIf="form.get('email')?.errors?.['email']">
+                    Formato de email inválido
+                </span>
+            </small>
         </div>
 
         <div class="mb-3">
             <label>Telefone</label>
             <input class="form-control" appPhoneMask formControlName="phonenumber">
+            <small class="text-danger"
+                *ngIf="form.get('phonenumber')?.touched && form.get('phonenumber')?.invalid">
+                Telefone deve conter 10 ou 11 números.
+            </small>
         </div>
 
         <div class="mb-3">
@@ -37,6 +51,16 @@
         <div class="mb-3">
             <label>Data de Nascimento</label>
             <input class="form-control" formControlName="birthday" type="date">
+            <small class="text-danger"
+                *ngIf="form.get('birthday')?.touched && form.get('birthday')?.invalid">
+                <span *ngIf="form.get('birthday')?.errors?.['required']">
+                    Data de nascimento é obrigatória
+                </span>
+
+                <span *ngIf="form.get('birthday')?.errors?.['maxYearExceeded']">
+                    A data não pode ser maior que 2026
+                </span>
+            </small>
         </div>
 
         <div class="mb-3">

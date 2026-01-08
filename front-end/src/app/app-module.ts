@@ -17,6 +17,7 @@ import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
 import { PhoneMaskDirective } from './components/mask/phone-mask.directive';
 import { AddGrupoComponent } from './components/add-grupo-component/add-grupo-component';
 import { GrupoInfo } from './components/grupo-info/grupo-info';
+import { PhonePipe } from './pipes/phone-pipe';
 
 
 
@@ -32,7 +33,8 @@ import { GrupoInfo } from './components/grupo-info/grupo-info';
     AddContatoComponent,
     PhoneMaskDirective,
     AddGrupoComponent,
-    GrupoInfo  
+    GrupoInfo,
+    PhonePipe  
   ],
   imports: [
     BrowserModule,

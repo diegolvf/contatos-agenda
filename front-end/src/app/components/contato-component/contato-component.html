@@ -25,7 +25,7 @@
       <tr *ngFor="let c of contatos">
         <td>{{ c.name }}</td>
         <td>{{ c.email }}</td>
-        <td>{{ c.phonenumber }}</td>
+        <td>{{ c.phonenumber | phone}}</td>
         <td>{{ c.grupoName }}</td>
 
         <td>

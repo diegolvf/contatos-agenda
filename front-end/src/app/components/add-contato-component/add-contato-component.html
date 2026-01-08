@@ -17,11 +17,26 @@
         <div class="mb-3">
             <label>Email</label>
             <input class="form-control" formControlName="email">
+
+            <small class="text-danger"
+                *ngIf="formGroupContato.get('email')?.touched && formGroupContato.get('email')?.invalid">
+                <span *ngIf="formGroupContato.get('email')?.errors?.['required']">
+                    Email é obrigatório
+                </span>
+
+                <span *ngIf="formGroupContato.get('email')?.errors?.['email']">
+                    Formato de email inválido
+                </span>
+            </small>
         </div>
 
         <div class="mb-3">
             <label>Telefone</label>
             <input type="text" class="form-control" appPhoneMask formControlName="phonenumber">
+            <small class="text-danger"
+                *ngIf="formGroupContato.get('phonenumber')?.touched && formGroupContato.get('phonenumber')?.invalid">
+                Telefone deve conter 10 ou 11 números.
+            </small>
         </div>
 
         <div class="mb-3">
@@ -35,20 +50,33 @@
         </div>
 
         <div class="mb-3">
-            <label>Aniversário</label>
-            <input class="form-control" type="date" formControlName="birthday">
+            <label>Data de Nascimento</label>
+            <input class="form-control" type="date" [max]="maxDate" formControlName="birthday">
+
+            <small class="text-danger"
+                *ngIf="formGroupContato.get('birthday')?.touched && formGroupContato.get('birthday')?.invalid">
+                <span *ngIf="formGroupContato.get('birthday')?.errors?.['required']">
+                    Data de nascimento é obrigatória
+                </span>
+
+                <span *ngIf="formGroupContato.get('birthday')?.errors?.['futureDate']">
+                    A data não pode ser maior que 2026
+                </span>
+            </small>
         </div>
 
         <div class="mb-3">
             <label>Grupo</label>
-            <select class="form-select" formControlName="grupoId" #gruposelect (change)="onGrupoChange(gruposelect.value)">
+            <select class="form-select" formControlName="grupoId" #gruposelect
+                (change)="onGrupoChange(gruposelect.value)">
                 <option *ngFor="let g of grupos" [value]="g.id">
                     {{ g.name }}
                 </option>
             </select>
         </div>
 
-        <button class="btn btn-success me-2" type="submit" (ngSubmit)="salvar()">Salvar</button>
+        <button class="btn btn-success me-2" type="submit" [disabled]="formGroupContato.invalid"
+            (ngSubmit)="salvar()">Salvar</button>
 
         <button class="btn btn-secondary" routerLink="/contatos">
             Voltar
